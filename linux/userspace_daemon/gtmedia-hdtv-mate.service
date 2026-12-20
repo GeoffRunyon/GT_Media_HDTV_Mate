@@ -1,0 +1,23 @@
+[Unit]
+Description=GTMEDIA HD TV Mate User-Space HDHomeRun/IPTV Daemon
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+SupplementaryGroups=video
+StateDirectory=gtmedia-hdtv-mate
+WorkingDirectory=/opt/gtmedia-hdtv-mate
+ExecStart=/opt/gtmedia-hdtv-mate/.venv/bin/python /opt/gtmedia-hdtv-mate/linux/userspace_daemon/tuner_daemon.py --host 0.0.0.0 --port 5004 --fw /lib/firmware/dvb-usb-hdtvmate.fw --lineup /var/lib/gtmedia-hdtv-mate/lineup.json
+Restart=on-failure
+RestartSec=3
+
+# Minimal hardening (keeps USB device node access under /dev/bus/usb)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

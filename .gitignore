@@ -1,0 +1,26 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Proprietary downloaded APKs / extracted firmware binaries / codec bundles
+firmware/*.xapk
+firmware/*.apk
+firmware/*.fw
+AC4/
+
+# Captured RF streams and packet traces
+docs/captures/
+
+# External reference clones
+ref/cxd28xx/
+
+# Runtime logs and temporary files
+windows/winusb_service/logs/
+windows/directshow_capture/build/
+windows/installer/stage/
+windows/installer/out/
+*.log
+*.tmp
+*.pid

@@ -1,0 +1,4 @@
+# GTMEDIA / Zenview HD TV Mate (ITE IT930x + Sony CXD2878, USB 23e2:2b02)
+# Allows non-root user-space access via libusb (group: video, plus systemd uaccess).
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="23e2", ATTR{idProduct}=="2b02", MODE="0660", GROUP="video", TAG+="uaccess"

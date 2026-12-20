@@ -1,0 +1,522 @@
+[
+  {
+    "guide_number": "3.1",
+    "guide_name": "WTKR-HD",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 16,
+    "freq_hz": 485000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "3.2",
+    "guide_name": "Court",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 16,
+    "freq_hz": 485000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "3.3",
+    "guide_name": "Bounce",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 16,
+    "freq_hz": 485000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "3.4",
+    "guide_name": "HSN",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 16,
+    "freq_hz": 485000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "3.5",
+    "guide_name": "QVC",
+    "program": 7,
+    "protected": false,
+    "rf_channel": 16,
+    "freq_hz": 485000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "10.1",
+    "guide_name": "WAVY",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 19,
+    "freq_hz": 503000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "10.2",
+    "guide_name": "Nest",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 19,
+    "freq_hz": 503000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "10.3",
+    "guide_name": "GET-TV",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 19,
+    "freq_hz": 503000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "10.4",
+    "guide_name": "DEFY",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 19,
+    "freq_hz": 503000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "27.1",
+    "guide_name": "WGNT-HD",
+    "program": 1,
+    "protected": false,
+    "rf_channel": 20,
+    "freq_hz": 509000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "27.2",
+    "guide_name": "Mystery",
+    "program": 2,
+    "protected": false,
+    "rf_channel": 20,
+    "freq_hz": 509000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "27.3",
+    "guide_name": "Grit",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 20,
+    "freq_hz": 509000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "27.4",
+    "guide_name": "Dabl",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 20,
+    "freq_hz": 509000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "27.5",
+    "guide_name": "QVC2",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 20,
+    "freq_hz": 509000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "27.6",
+    "guide_name": "HSN2",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 20,
+    "freq_hz": 509000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "43.1",
+    "guide_name": "WVBT",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 21,
+    "freq_hz": 515000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "43.2",
+    "guide_name": "CW",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 21,
+    "freq_hz": 515000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "43.3",
+    "guide_name": "Antenna",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 21,
+    "freq_hz": 515000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "43.4",
+    "guide_name": "COZI",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 21,
+    "freq_hz": 515000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "15.1",
+    "guide_name": "WHRO-HD",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 31,
+    "freq_hz": 575000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "15.2",
+    "guide_name": "World",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 31,
+    "freq_hz": 575000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "15.3",
+    "guide_name": "Kids",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 31,
+    "freq_hz": 575000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "15.4",
+    "guide_name": "Create",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 31,
+    "freq_hz": 575000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "15.5",
+    "guide_name": "WHROFNX",
+    "program": 7,
+    "protected": false,
+    "rf_channel": 31,
+    "freq_hz": 575000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.1",
+    "guide_name": "ION",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.2",
+    "guide_name": "Laff",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.4",
+    "guide_name": "Jewelry",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.5",
+    "guide_name": "BUSTED",
+    "program": 7,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.6",
+    "guide_name": "GameSho",
+    "program": 8,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.7",
+    "guide_name": "QVC",
+    "program": 9,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.8",
+    "guide_name": "HSN",
+    "program": 10,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "49.3",
+    "guide_name": "IONPlus",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 32,
+    "freq_hz": 581000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "33.1",
+    "guide_name": "MyTV",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 33,
+    "freq_hz": 587000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "33.2",
+    "guide_name": "Charge!",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 33,
+    "freq_hz": 587000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "33.3",
+    "guide_name": "Comet",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 33,
+    "freq_hz": 587000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "33.4",
+    "guide_name": "ROAR",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 33,
+    "freq_hz": 587000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.1",
+    "guide_name": "WVEC-HD",
+    "program": 1,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.2",
+    "guide_name": "Crime",
+    "program": 2,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.3",
+    "guide_name": "MeTV",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.4",
+    "guide_name": "Quest",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.5",
+    "guide_name": "365 NET",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.6",
+    "guide_name": "OUTLAW",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.7",
+    "guide_name": "WX 24X7",
+    "program": 7,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "13.8",
+    "guide_name": "ShopLC",
+    "program": 8,
+    "protected": false,
+    "rf_channel": 35,
+    "freq_hz": 599000000,
+    "standard": "atsc1",
+    "plp": null
+  },
+  {
+    "guide_number": "10.1.3",
+    "guide_name": "WAVY",
+    "program": 1,
+    "protected": true,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "143.1",
+    "guide_name": "WVBT",
+    "program": 2,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "45.1",
+    "guide_name": "WNLO-CD",
+    "program": 3,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "133.1",
+    "guide_name": "WTVZ",
+    "program": 4,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "33.10",
+    "guide_name": "T2",
+    "program": 5,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "33.11",
+    "guide_name": "PBTV",
+    "program": 6,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "33.20",
+    "guide_name": "GMLOOP",
+    "program": 7,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  },
+  {
+    "guide_number": "143.2",
+    "guide_name": "WVBT-CW",
+    "program": 8,
+    "protected": false,
+    "rf_channel": 14,
+    "freq_hz": 473000000,
+    "standard": "atsc3",
+    "plp": 0
+  }
+]

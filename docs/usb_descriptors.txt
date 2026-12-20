@@ -1,0 +1,64 @@
+USB Device Report: 23E2:2B02
+============================================================
+Host OS             : Windows-11-10.0.26300-SP0
+Location / Path     : \\?\usb#vid_05e3&pid_0610#8&29c54ea8&0&1#{f18a0e88-c30c-11d0-8815-00a0c906bed8}
+Negotiated Speed    : High Speed (480 Mbps)
+Hub Port            : Port #4
+USB Device Address  : 6
+Current Config Val  : 0
+NumberOfOpenPipes   : 0
+Supported LangIDs   : unavailable
+Driver Key Name     : (none bound)
+Enumeration Method  : Windows Hub IOCTL (read-only)
+
+Device Descriptor:
+  Raw Bytes          : 12 01 00 02 00 00 00 40 e2 23 02 2b 00 01 01 02 03 01
+  bcdUSB             : 2.00
+  bDeviceClass       : 0x00 (Defined at Interface level)
+  bDeviceSubClass    : 0x00
+  bDeviceProtocol    : 0x00
+  bMaxPacketSize0    : 64
+  idVendor           : 0x23E2
+  idProduct          : 0x2B02
+  bcdDevice          : 1.00
+  iManufacturer      : 1 ''
+  iProduct           : 2 ''
+  iSerialNumber      : 3 'AF0102023700001'
+  bNumConfigurations : 1
+
+Configuration [0] Raw (46 bytes):
+  09 02 2e 00 01 01 00 80 fa 09 04 00 00 04 ff 00 00 00 07 05 81 02 00 02 00 07 05 02 02 00 02 00 07 05 84 02 00 02 00 07 05 85 02 00 02 00
+  Configuration Descriptor (val=1):
+    wTotalLength       : 46 bytes (captured 46)
+    bNumInterfaces     : 1
+    iConfiguration     : 0 
+    bmAttributes       : 0x80 (Bus-Powered)
+    bMaxPower          : 500 mA (raw 250)
+    Interface Descriptor:
+      bInterfaceNumber   : 0
+      bAlternateSetting  : 0
+      bNumEndpoints      : 4
+      bInterfaceClass    : 0xFF (Vendor Specific)
+      bInterfaceSubClass : 0x00
+      bInterfaceProtocol : 0x00
+      iInterface         : 0 
+      Endpoint Descriptor:
+        bEndpointAddress : 0x81 (EP1 IN)
+        bmAttributes     : 0x02 (Bulk)
+        wMaxPacketSize   : 512 bytes (raw 0x0200)
+        bInterval        : 0
+      Endpoint Descriptor:
+        bEndpointAddress : 0x02 (EP2 OUT)
+        bmAttributes     : 0x02 (Bulk)
+        wMaxPacketSize   : 512 bytes (raw 0x0200)
+        bInterval        : 0
+      Endpoint Descriptor:
+        bEndpointAddress : 0x84 (EP4 IN)
+        bmAttributes     : 0x02 (Bulk)
+        wMaxPacketSize   : 512 bytes (raw 0x0200)
+        bInterval        : 0
+      Endpoint Descriptor:
+        bEndpointAddress : 0x85 (EP5 IN)
+        bmAttributes     : 0x02 (Bulk)
+        wMaxPacketSize   : 512 bytes (raw 0x0200)
+        bInterval        : 0
