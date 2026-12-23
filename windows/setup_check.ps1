@@ -55,27 +55,32 @@ if (Test-Path $fw) {
     Report "FAIL" "IT930x Firmware" "Missing firmware\dvb-usb-hdtvmate.fw (extract via tools\extract_fw.py)"
 }
 
-# 3. Python venv + pyusb
+# 3. Standalone daemon executable OR Python venv + pyusb
+$frozenExe = Join-Path $RepoRoot "daemon\tuner_daemon.exe"
 $venvPy = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 $sysPy = (Get-Command python -ErrorAction SilentlyContinue).Source
-if (-not (Test-Path $venvPy)) {
-    if ($Fix -and $sysPy) {
-        Write-Host "  -> Creating .venv and installing requirements.txt..." -ForegroundColor Cyan
-        & $sysPy -m venv (Join-Path $RepoRoot ".venv")
-        & $venvPy -m pip install --quiet -r (Join-Path $RepoRoot "requirements.txt")
-    }
-}
-if (Test-Path $venvPy) {
-    $pyusbOk = $false
-    try { & $venvPy -c "import usb.core; print('ok')" 2>$null | Out-Null; $pyusbOk = ($LASTEXITCODE -eq 0) } catch {}
-    if (-not $pyusbOk -and $Fix) {
-        & $venvPy -m pip install --quiet -r (Join-Path $RepoRoot "requirements.txt")
-        & $venvPy -c "import usb.core; print('ok')" 2>$null | Out-Null
-        $pyusbOk = ($LASTEXITCODE -eq 0)
-    }
-    Report $(if ($pyusbOk) { "OK" } else { "FAIL" }) "Python venv + pyusb" $(if ($pyusbOk) { $venvPy } else { "pyusb missing (run: .venv\Scripts\pip install -r requirements.txt)" })
+if (Test-Path $frozenExe) {
+    Report "OK" "Standalone Daemon" $frozenExe
 } else {
-    Report "FAIL" "Python venv + pyusb" "Missing .venv (install Python 3.10+ and re-run with -Fix)"
+    if (-not (Test-Path $venvPy)) {
+        if ($Fix -and $sysPy) {
+            Write-Host "  -> Creating .venv and installing requirements.txt..." -ForegroundColor Cyan
+            & $sysPy -m venv (Join-Path $RepoRoot ".venv")
+            & $venvPy -m pip install --quiet -r (Join-Path $RepoRoot "requirements.txt")
+        }
+    }
+    if (Test-Path $venvPy) {
+        $pyusbOk = $false
+        try { & $venvPy -c "import usb.core; print('ok')" 2>$null | Out-Null; $pyusbOk = ($LASTEXITCODE -eq 0) } catch {}
+        if (-not $pyusbOk -and $Fix) {
+            & $venvPy -m pip install --quiet -r (Join-Path $RepoRoot "requirements.txt")
+            & $venvPy -c "import usb.core; print('ok')" 2>$null | Out-Null
+            $pyusbOk = ($LASTEXITCODE -eq 0)
+        }
+        Report $(if ($pyusbOk) { "OK" } else { "FAIL" }) "Python venv + pyusb" $(if ($pyusbOk) { $venvPy } else { "pyusb missing (run: .venv\Scripts\pip install -r requirements.txt)" })
+    } else {
+        Report "FAIL" "Python venv + pyusb" "Missing .venv and daemon\tuner_daemon.exe (install Python 3.10+ and re-run with -Fix)"
+    }
 }
 
 # 4. DirectShow DLLs (x64 & x86)
@@ -103,9 +108,11 @@ Report $(if ($reg64 -and $reg32) { "OK" } else { "WARN" }) "COM Registration" "x
 $pkgs = Get-AppxPackage -ErrorAction SilentlyContinue
 $hasMpeg2 = [bool]($pkgs | Where-Object { $_.Name -like "*MPEG2VideoExtension*" })
 $hasHevc  = [bool]($pkgs | Where-Object { $_.Name -like "*HEVCVideoExtension*" })
+$hasDdp   = [bool]($pkgs | Where-Object { $_.Name -like "*DolbyDigitalPlusDecoder*" })
 $hasAc4   = [bool]($pkgs | Where-Object { $_.Name -like "*DolbyAC4Decoder*" })
-Report $(if ($hasMpeg2) { "OK" } else { "WARN" }) "MPEG-2 Video Extension" $(if ($hasMpeg2) { "Installed (ATSC 1.0 video ready)" } else { "Install 'MPEG-2 Video Extension' from Microsoft Store" })
-Report $(if ($hasHevc)  { "OK" } else { "WARN" }) "HEVC Video Extension"   $(if ($hasHevc)  { "Installed (ATSC 3.0 video ready)" } else { "Optional: install 'HEVC Video Extensions' for ATSC 3.0" })
+Report $(if ($hasMpeg2) { "OK" } else { "WARN" }) "MPEG-2 Video Extension" $(if ($hasMpeg2) { "Installed (ATSC 1.0 video ready)" } else { "Install via: winget install --id 9N95Q1ZZPMH4 --source msstore" })
+Report $(if ($hasHevc)  { "OK" } else { "WARN" }) "HEVC Video Extension"   $(if ($hasHevc)  { "Installed (ATSC 3.0 video ready)" } else { "Optional: install 'HEVC Video Extensions' from Microsoft Store for ATSC 3.0" })
+Report $(if ($hasDdp)   { "OK" } else { "WARN" }) "Dolby DD+/AC-3 Decoder" $(if ($hasDdp)   { "Installed (OEM AppxBundle present)" } else { "Not installed as OEM package (Win11 24H2+ may need codecs\DolbyDigitalPlusDecoderOEM.AppxBundle)" })
 Report $(if ($hasAc4)   { "OK" } else { "WARN" }) "Dolby AC-4 Decoder OEM" $(if ($hasAc4)   { "Installed (ATSC 3.0 audio ready)" } else { "Optional: required only for ATSC 3.0 Dolby AC-4 audio" })
 
 # 7. Lineup

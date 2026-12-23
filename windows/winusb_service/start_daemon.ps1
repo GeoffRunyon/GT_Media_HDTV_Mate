@@ -26,6 +26,7 @@ $ErrorActionPreference = "Stop"
 
 $ServiceDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot   = Resolve-Path (Join-Path $ServiceDir "..\..")
+$FrozenExe  = Join-Path $RepoRoot "daemon\tuner_daemon.exe"
 $PythonExe  = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 $DaemonPy   = Join-Path $RepoRoot "linux\userspace_daemon\tuner_daemon.py"
 $LogDir     = Join-Path $ServiceDir "logs"
@@ -44,7 +45,7 @@ function Get-RunningDaemon {
     $raw = (Get-Content $PidFile -ErrorAction SilentlyContinue | Select-Object -First 1)
     if (-not $raw -or $raw -notmatch '^\d+$') { return $null }
     $proc = Get-Process -Id ([int]$raw) -ErrorAction SilentlyContinue
-    if ($proc -and $proc.ProcessName -like "python*") { return $proc }
+    if ($proc -and ($proc.ProcessName -like "python*" -or $proc.ProcessName -like "tuner_daemon*")) { return $proc }
     return $null
 }
 
@@ -79,11 +80,14 @@ if ($Status) {
 }
 
 # Pre-flight checks
-if (-not (Test-Path $PythonExe)) {
-    throw "Python venv not found at $PythonExe. Create it and run: pip install -r requirements.txt"
-}
-if (-not (Test-Path $DaemonPy)) {
-    throw "Daemon script not found at $DaemonPy."
+$UseFrozen = Test-Path $FrozenExe
+if (-not $UseFrozen) {
+    if (-not (Test-Path $PythonExe)) {
+        throw "Neither standalone daemon ($FrozenExe) nor Python venv ($PythonExe) was found."
+    }
+    if (-not (Test-Path $DaemonPy)) {
+        throw "Daemon script not found at $DaemonPy."
+    }
 }
 if (-not (Test-Path $FirmwarePath)) {
     Write-Warning "Firmware file not found at $FirmwarePath. Device must already be warm-booted."
@@ -105,25 +109,32 @@ if ($existing) {
     exit 0
 }
 
-$pyArgs = @(
-    $DaemonPy,
+$commonArgs = @(
     "--host", $BindHost,
     "--port", "$Port",
     "--fw", $FirmwarePath,
     "--lineup", $LineupPath
 )
-if ($Atsc3UdpRelay) { $pyArgs += @("--atsc3-udp-relay", $Atsc3UdpRelay) }
-if ($ScanOnStart)   { $pyArgs += "--scan-on-start" }
+if ($Atsc3UdpRelay) { $commonArgs += @("--atsc3-udp-relay", $Atsc3UdpRelay) }
+if ($ScanOnStart)   { $commonArgs += "--scan-on-start" }
+
+if ($UseFrozen) {
+    $ExecPath = $FrozenExe
+    $ExecArgs = $commonArgs
+} else {
+    $ExecPath = $PythonExe
+    $ExecArgs = @($DaemonPy) + $commonArgs
+}
 
 if ($Background) {
     $outLog = Join-Path $LogDir "daemon.out.log"
     $errLog = Join-Path $LogDir "daemon.err.log"
-    $proc = Start-Process -FilePath $PythonExe -ArgumentList $pyArgs -WindowStyle Hidden `
+    $proc = Start-Process -FilePath $ExecPath -ArgumentList $ExecArgs -WindowStyle Hidden `
         -RedirectStandardOutput $outLog -RedirectStandardError $errLog -PassThru
     Set-Content -Path $PidFile -Value $proc.Id -Encoding ascii
     Write-Host "Started GTMEDIA HD TV Mate daemon in background (PID $($proc.Id)) on http://${BindHost}:$Port/"
     Write-Host "Logs: $outLog | $errLog"
 } else {
     Write-Host "Starting GTMEDIA HD TV Mate daemon on http://${BindHost}:$Port/ (Ctrl+C to stop)..."
-    & $PythonExe @pyArgs
+    & $ExecPath @ExecArgs
 }

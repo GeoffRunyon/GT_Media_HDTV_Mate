@@ -600,9 +600,14 @@ std::wstring ParentDirW(const std::wstring& path) {
     return (sl == std::wstring::npos) ? L"" : path.substr(0, sl);
 }
 
+bool IsValidAppRootW(const std::wstring& dir) {
+    return FileExistsW(dir + L"\\daemon\\tuner_daemon.exe") ||
+           FileExistsW(dir + L"\\linux\\userspace_daemon\\tuner_daemon.py");
+}
+
 std::wstring ResolveRepoRootW() {
     std::wstring override_root = ReadRegString(HKEY_CURRENT_USER, kRegPath, L"RepoRoot", L"");
-    if (!override_root.empty() && FileExistsW(override_root + L"\\linux\\userspace_daemon\\tuner_daemon.py")) {
+    if (!override_root.empty() && IsValidAppRootW(override_root)) {
         return override_root;
     }
     wchar_t mod_path[MAX_PATH] = {};
@@ -611,7 +616,7 @@ std::wstring ResolveRepoRootW() {
         // Walk up from ...\windows\directshow_capture\build\<arch>\gtmedia_dshow.dll
         std::wstring dir = ParentDirW(mod_path);
         for (int i = 0; i < 6 && !dir.empty(); ++i) {
-            if (FileExistsW(dir + L"\\linux\\userspace_daemon\\tuner_daemon.py")) {
+            if (IsValidAppRootW(dir)) {
                 return dir;
             }
             dir = ParentDirW(dir);
@@ -649,9 +654,7 @@ bool EnsureDaemonRunning(const std::wstring& base_url, uint32_t wait_ms) {
     if (!ok) {
         std::wstring root = ResolveRepoRootW();
         if (!root.empty()) {
-            std::wstring py = root + L"\\.venv\\Scripts\\python.exe";
-            if (!FileExistsW(py)) py = L"python.exe";
-            std::wstring script = root + L"\\linux\\userspace_daemon\\tuner_daemon.py";
+            std::wstring frozen_exe = root + L"\\daemon\\tuner_daemon.exe";
             std::wstring fw = root + L"\\firmware\\dvb-usb-hdtvmate.fw";
             std::wstring lineup = root + L"\\windows\\winusb_service\\lineup.json";
             std::wstring log_dir = root + L"\\windows\\winusb_service\\logs";
@@ -665,8 +668,17 @@ bool EnsureDaemonRunning(const std::wstring& base_url, uint32_t wait_ms) {
             HANDLE hErr = CreateFileW((log_dir + L"\\daemon.err.log").c_str(), GENERIC_WRITE,
                                       FILE_SHARE_READ | FILE_SHARE_WRITE, &sa, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 
-            std::wstring cmd = L"\"" + py + L"\" \"" + script + L"\" --host 127.0.0.1 --port " +
-                               std::to_wstring(port) + L" --fw \"" + fw + L"\" --lineup \"" + lineup + L"\"";
+            std::wstring cmd;
+            if (FileExistsW(frozen_exe)) {
+                cmd = L"\"" + frozen_exe + L"\" --host 127.0.0.1 --port " +
+                      std::to_wstring(port) + L" --fw \"" + fw + L"\" --lineup \"" + lineup + L"\"";
+            } else {
+                std::wstring py = root + L"\\.venv\\Scripts\\python.exe";
+                if (!FileExistsW(py)) py = L"python.exe";
+                std::wstring script = root + L"\\linux\\userspace_daemon\\tuner_daemon.py";
+                cmd = L"\"" + py + L"\" \"" + script + L"\" --host 127.0.0.1 --port " +
+                      std::to_wstring(port) + L" --fw \"" + fw + L"\" --lineup \"" + lineup + L"\"";
+            }
             std::vector<wchar_t> cmd_buf(cmd.begin(), cmd.end());
             cmd_buf.push_back(L'\0');
 

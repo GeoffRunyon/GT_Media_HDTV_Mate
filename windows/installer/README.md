@@ -1,27 +1,37 @@
 # Windows 11 Single-EXE Installer Builder
 
-Prepares a clean, self-contained Windows 11 installer (`GTMedia_HDTV_Mate_Setup_<version>.exe`) that deploys:
-- `tools\` (`poc_tuner.py`, `extract_fw.py`, `probe_usb.py`)
-- `linux\userspace_daemon\` (`tuner_daemon.py`, `psip_xmltv.py`, `atsc3_bridge.py`, `atsc_huffman.py`, `hdhr_discovery.py`)
-- `windows\directshow_capture\build\{x64,x86}\gtmedia_dshow.dll` (registered automatically via `regsvr32`)
-- `windows\winusb_service\`, `windows\winusb_inf\`, `windows\setup_check.ps1`, and `gtmedia_install.ps1`
+Prepares a self-contained Windows 11 installer using Inno Setup 6 (`ISCC.exe`, preferred) or the native MSVC UAC SFX fallback (`sfx_stub.cpp`).
 
-## Legal / Redistribution Note
-By default, `build_installer.ps1` **excludes** all proprietary binaries (`firmware\dvb-usb-hdtvmate.fw`, `.apk`/`.xapk` packages, and `AC4\` Dolby AppxBundles) and **excludes** market-specific `lineup.json` so the daemon cleanly auto-scans on first run. End users supply their own firmware (via `tools\extract_fw.py`), bind `23E2:2B02` to `WinUSB` (via Zadig, or a signed `.cat` placed in `windows\winusb_inf\`), and install Microsoft's Store extensions (`MPEG-2 Video Extension`, optional `HEVC Video Extensions`, optional `DolbyAC4DecoderOEM`).
+## Build Modes
 
-Use `-IncludeLocalFirmware` **only** for private personal backup installers.
+### 1. Public / Redistributable Build (Default)
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\windows\directshow_capture\build.ps1"
+powershell -ExecutionPolicy Bypass -File ".\windows\installer\build_installer.ps1"
+```
+Produces `out\GTMedia_HDTV_Mate_Setup_<version>.exe`. Excludes all proprietary binaries (`firmware\dvb-usb-hdtvmate.fw`, `.apk`/`.xapk` packages, `AC4\` Dolby AppxBundles) and market-specific `lineup.json` so the daemon auto-scans on first run.
 
-## Build the Single `.exe`
-1. Build the DirectShow DLLs first:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File ".\windows\directshow_capture\build.ps1"
-   ```
-2. Build the installer `.exe`:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File ".\windows\installer\build_installer.ps1"
-   ```
-   - **If Inno Setup 6 is installed** (`winget install JRSoftware.InnoSetup`), it builds a full wizard installer with Start Menu shortcuts and Add/Remove Programs uninstaller from `gtmedia_setup.iss`.
-   - **Otherwise**, it compiles `sfx_stub.cpp` via MSVC with `payload.zip` embedded as Win32 `RCDATA` and a `requireAdministrator` UAC manifest to produce a standalone `out\GTMedia_HDTV_Mate_Setup_1.0.0.exe` immediately.
+### 2. Private All-in-One Build (Do NOT Redistribute Publicly)
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\windows\directshow_capture\build.ps1"
+powershell -ExecutionPolicy Bypass -File ".\windows\installer\build_installer.ps1" -PrivateAllInOne
+```
+Produces `out\GTMedia_HDTV_Mate_Private_Setup_<version>.exe` bundling:
+- Standalone PyInstaller `daemon\tuner_daemon.exe` + `libusb-1.0.dll` (zero Python install required on target PC)
+- `firmware\dvb-usb-hdtvmate.fw` (IT930x firmware)
+- `codecs\DolbyAC4DecoderOEM.AppxBundle` & `codecs\DolbyDigitalPlusDecoderOEM.AppxBundle` (auto-installed via `Add-AppxPackage` if absent)
+- `windows\winusb_service\lineup.default.json` (seeded to `lineup.json` only if missing)
+- `windows\winusb_inf\zadig.exe` (official signed Akeo Consulting binary, auto-offered if `23E2:2B02` isn't bound to WinUSB yet)
+- Automatic free `MPEG-2 Video Extension` (`9N95Q1ZZPMH4`) install attempt via `winget` (`msstore`) if missing
+- `BUILTIN\Users` Modify ACL on `windows\winusb_service` so non-admin VLC/OBS can auto-start the daemon, write logs, and save channel scans
+
+## Individual Switches
+- `-IncludeDaemonExe` — Freeze `tuner_daemon.py` via PyInstaller (`--onedir`) and run `--self-test`
+- `-IncludeLocalFirmware` — Copy `firmware\dvb-usb-hdtvmate.fw`
+- `-IncludeLocalCodecs` — Copy `AC4\Dolby*.AppxBundle`
+- `-IncludeLocalLineup` — Seed `windows\winusb_service\lineup.default.json`
+- `-IncludeZadig` — Include Authenticode-verified `zadig.exe`
+- `-StageOnly` — Populate `stage\` and skip EXE compilation
 
 ## Standalone Check / Repair Script
 ```powershell

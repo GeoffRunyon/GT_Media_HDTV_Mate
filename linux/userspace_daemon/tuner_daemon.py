@@ -1451,8 +1451,18 @@ def run_self_test() -> int:
 
 
 def main() -> int:
-    default_fw = "/lib/firmware/dvb-usb-hdtvmate.fw" if sys.platform != "win32" else os.path.join(_REPO_ROOT, "firmware", "dvb-usb-hdtvmate.fw")
-    default_lineup = os.path.join(_HERE, "lineup.json")
+    if getattr(sys, "frozen", False):
+        _exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+        _parent = os.path.dirname(_exe_dir)
+        _app_root = _parent if (
+            os.path.isdir(os.path.join(_parent, "windows"))
+            or os.path.isdir(os.path.join(_parent, "firmware"))
+        ) else _exe_dir
+        default_fw = os.path.join(_app_root, "firmware", "dvb-usb-hdtvmate.fw")
+        default_lineup = os.path.join(_app_root, "windows", "winusb_service", "lineup.json")
+    else:
+        default_fw = "/lib/firmware/dvb-usb-hdtvmate.fw" if sys.platform != "win32" else os.path.join(_REPO_ROOT, "firmware", "dvb-usb-hdtvmate.fw")
+        default_lineup = os.path.join(_HERE, "lineup.json")
 
     ap = argparse.ArgumentParser(description="GTMEDIA HD TV Mate HDHomeRun/IPTV/EPG/ATSC3 daemon")
     ap.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1; 0.0.0.0 for LAN)")
